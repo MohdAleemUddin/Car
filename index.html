@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AURUM MOTORS — Dubai Luxury Imports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#1a3a2a;--green-deep:#0d1f16;--green-mid:#244d36;--green-glow:#2d6b47;
+  --cream:#f0ead8;--cream-dim:#c8bfa8;--maroon:#6b1a2a;--maroon-bright:#8b2535;
+  --gold:#c9a84c;--gold-light:#e8c97a;--black:#060c09;
+  --card-bg:rgba(13,31,22,0.92);
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--cream);font-family:'Montserrat',sans-serif;overflow-x:hidden;cursor:none}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* CURSOR */
+#cursor{position:fixed;z-index:9999;pointer-events:none;width:10px;height:10px;border-radius:50%;background:var(--gold);mix-blend-mode:difference;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+#cursor-ring{position:fixed;z-index:9998;pointer-events:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(201,168,76,0.6);transform:translate(-50%,-50%);transition:width .35s,height .35s,opacity .35s}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:9000;background:var(--black);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:28px;transition:opacity 1s,visibility 1s}
+#loader.done{opacity:0;visibility:hidden}
+.loader-logo{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:12px;background:linear-gradient(135deg,var(--cream),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.loader-sub{font-size:9px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);opacity:.6}
+.loader-bar{width:220px;height:1px;background:rgba(201,168,76,.15);overflow:hidden;position:relative}
+.loader-fill{height:100%;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:loadBar 2s ease forwards}
+@keyframes loadBar{from{width:0;transform:translateX(-100%)}to{width:100%;transform:translateX(0)}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:22px 60px;background:linear-gradient(to bottom,rgba(6,12,9,.95),transparent);transition:background .4s,backdrop-filter .4s}
+nav.scrolled{background:rgba(6,12,9,.97);border-bottom:1px solid rgba(201,168,76,.12);backdrop-filter:blur(10px)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:6px;color:var(--cream);cursor:none}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--cream-dim);text-decoration:none;transition:color .3s;cursor:none}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{font-size:9px;letter-spacing:3px;text-transform:uppercase;padding:10px 26px;border:1px solid var(--gold);color:var(--gold);background:transparent;font-family:'Montserrat',sans-serif;cursor:none;transition:all .3s}
+.nav-cta:hover{background:var(--gold);color:var(--black)}
+
+/* HERO */
+#hero{position:relative;height:100vh;overflow:hidden;background:#060c09}
+#three-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2;pointer-events:none}
+.hero-eyebrow{font-size:10px;letter-spacing:8px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;opacity:0;animation:riseIn 1s .9s ease forwards}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,13vw,172px);line-height:.88;letter-spacing:4px;background:linear-gradient(180deg,var(--cream) 0%,rgba(240,234,216,.55) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;opacity:0;animation:riseIn 1.4s 1.1s ease forwards}
+.hero-title em{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.38em;background:linear-gradient(135deg,var(--gold-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;letter-spacing:10px;margin:10px 0 6px;font-weight:300}
+.hero-sub{font-size:11px;letter-spacing:3px;color:rgba(200,191,168,.5);margin-top:28px;font-weight:300;max-width:420px;line-height:2;opacity:0;animation:riseIn 1s 1.6s ease forwards;text-transform:uppercase}
+.hero-actions{margin-top:52px;display:flex;gap:16px;opacity:0;animation:riseIn 1s 2s ease forwards;pointer-events:all}
+.scroll-hint{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fadeOnly .8s 2.8s ease forwards}
+.scroll-hint span{font-size:8px;letter-spacing:5px;text-transform:uppercase;color:rgba(201,168,76,.4)}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(201,168,76,.5),transparent);animation:scrollDrop 2.2s 3s ease-in-out infinite}
+@keyframes scrollDrop{0%{transform:scaleY(0) translateY(0);transform-origin:top;opacity:1}70%{transform:scaleY(1) translateY(0);transform-origin:top;opacity:1}100%{transform:scaleY(1) translateY(8px);transform-origin:top;opacity:0}}
+@keyframes riseIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeOnly{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:.7}}
+
+/* STATEMENT SECTION */
+#statement{height:250vh;position:relative}
+.statement-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.statement-bg{position:absolute;inset:0;background:linear-gradient(180deg,var(--black) 0%,var(--green-deep) 50%,var(--black) 100%)}
+.statement-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px);background-size:80px 80px}
+.statement-content{position:relative;z-index:2;text-align:center;padding:0 40px}
+.statement-word{display:block;font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,9vw,120px);letter-spacing:6px;color:var(--cream);opacity:0;transform:translateY(60px);transition:opacity .8s ease,transform .8s ease;line-height:1}
+.statement-word.gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.statement-word.italic{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(28px,4vw,56px);color:var(--cream-dim);letter-spacing:2px}
+.statement-word.visible{opacity:1;transform:translateY(0)}
+.statement-divider{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:24px auto;transition:width 1.2s ease}
+.statement-divider.visible{width:300px}
+
+/* STATS */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);background:var(--green-deep);border-top:1px solid rgba(201,168,76,.15);border-bottom:1px solid rgba(201,168,76,.15)}
+.stat-item{padding:40px 30px;text-align:center;border-right:1px solid rgba(201,168,76,.1);transition:background .3s}
+.stat-item:last-child{border-right:none}
+.stat-item:hover{background:rgba(36,77,54,.25)}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--gold);line-height:1;letter-spacing:2px}
+.stat-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--cream-dim);margin-top:6px}
+
+/* MARQUEE */
+.marquee-wrap{overflow:hidden;padding:18px 0;background:var(--maroon);border-top:1px solid rgba(201,168,76,.2);border-bottom:1px solid rgba(201,168,76,.2)}
+.marquee-track{display:flex;white-space:nowrap;animation:marquee 25s linear infinite}
+.marquee-track span{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:5px;color:var(--cream);padding:0 32px}
+.marquee-track .dot{color:var(--gold);padding:0 8px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* FLEET */
+#fleet{padding:120px 60px;background:linear-gradient(180deg,var(--black) 0%,var(--green-deep) 40%,var(--black) 100%);position:relative;overflow:hidden}
+#fleet::before{content:'FLEET';position:absolute;top:60px;left:50%;transform:translateX(-50%);font-family:'Bebas Neue',sans-serif;font-size:280px;color:rgba(255,255,255,.012);letter-spacing:20px;white-space:nowrap;pointer-events:none;user-select:none}
+.section-header{text-align:center;margin-bottom:64px}
+.section-eyebrow{font-size:9px;letter-spacing:7px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,7vw,90px);letter-spacing:4px;background:linear-gradient(160deg,var(--cream),var(--cream-dim));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.section-title em{font-family:'Cormorant Garamond',serif;font-style:italic;-webkit-text-fill-color:var(--gold-light)}
+.section-line{width:50px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:16px auto 0}
+.filter-tabs{display:flex;justify-content:center;gap:4px;margin-bottom:56px;flex-wrap:wrap}
+.filter-tab{padding:9px 26px;font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;background:transparent;border:1px solid rgba(201,168,76,.2);color:var(--cream-dim);cursor:none;transition:all .3s}
+.filter-tab.active,.filter-tab:hover{background:var(--gold);color:var(--black);border-color:var(--gold)}
+.cars-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(370px,1fr));gap:24px;max-width:1400px;margin:0 auto}
+
+/* CAR CARD */
+.car-card{position:relative;overflow:hidden;background:var(--card-bg);border:1px solid rgba(201,168,76,.1);transition:transform .5s cubic-bezier(.25,.46,.45,.94),box-shadow .5s,border-color .3s;cursor:none;opacity:0;transform:translateY(40px)}
+.car-card.visible{opacity:1;transform:translateY(0);transition:opacity .7s ease,transform .7s ease,box-shadow .5s,border-color .3s}
+.car-card:hover{box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 50px rgba(201,168,76,.1);border-color:rgba(201,168,76,.4)}
+.car-img-wrap{position:relative;height:240px;overflow:hidden;background:linear-gradient(135deg,var(--green-deep),var(--black))}
+.car-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.25,.46,.45,.94),filter .4s;filter:saturate(.8) brightness(.88)}
+.car-card:hover .car-img-wrap img{transform:scale(1.07);filter:saturate(1) brightness(1)}
+.car-img-wrap::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);transition:left .7s ease}
+.car-card:hover .car-img-wrap::after{left:150%}
+.car-badge{position:absolute;top:16px;left:16px;font-size:8px;letter-spacing:3px;text-transform:uppercase;padding:5px 14px;font-weight:600;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%)}
+.car-badge.hot{background:var(--gold);color:var(--black)}
+.car-badge.new{background:var(--green-mid);color:var(--cream)}
+.car-origin{position:absolute;top:16px;right:16px;font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;background:rgba(6,12,9,.85);color:var(--gold);border:1px solid rgba(201,168,76,.3);backdrop-filter:blur(4px)}
+.car-body{padding:28px}
+.car-make{font-size:8px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.car-name{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--cream);line-height:1.1;margin-bottom:20px}
+.car-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-bottom:22px;border:1px solid rgba(201,168,76,.1);overflow:hidden}
+.spec-item{padding:12px 8px;text-align:center;background:rgba(13,31,22,.6);border-right:1px solid rgba(201,168,76,.08)}
+.spec-item:last-child{border-right:none}
+.spec-val{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--cream);letter-spacing:1px}
+.spec-key{font-size:7px;letter-spacing:2px;text-transform:uppercase;color:var(--cream-dim);margin-top:3px}
+.car-details{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-bottom:24px}
+.detail-row{display:flex;justify-content:space-between;font-size:10px;padding-bottom:5px;border-bottom:1px solid rgba(240,234,216,.05)}
+.detail-key{color:var(--cream-dim)}
+.detail-val{color:var(--cream);font-weight:500;text-align:right}
+.car-footer{display:flex;align-items:center;justify-content:space-between;padding-top:18px;border-top:1px solid rgba(201,168,76,.1)}
+.car-price{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);letter-spacing:2px}
+.car-price small{font-family:'Montserrat',sans-serif;font-size:8px;color:var(--cream-dim);display:block;margin-top:-4px;letter-spacing:1px}
+.btn-enquire{padding:10px 24px;background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:500;cursor:none;transition:all .3s;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%)}
+.btn-enquire:hover{background:var(--gold);color:var(--black)}
+.car-glare{position:absolute;inset:0;pointer-events:none;z-index:5;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.04) 0%,transparent 60%)}
+
+/* BUTTONS */
+.btn-primary{padding:14px 44px;background:var(--gold);color:var(--black);font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:600;border:none;cursor:none;transition:all .35s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,168,76,.3)}
+.btn-ghost{padding:14px 44px;background:transparent;color:var(--cream);font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:500;border:1px solid rgba(240,234,216,.3);cursor:none;transition:all .3s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)}
+.btn-ghost:hover{border-color:var(--cream);background:rgba(240,234,216,.05)}
+
+/* ABOUT */
+#about{padding:120px 60px;background:var(--green-deep);position:relative;overflow:hidden}
+#about::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(107,26,42,.2),transparent 70%);pointer-events:none}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;max-width:1200px;margin:0 auto;align-items:center}
+.about-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4vw,54px);font-weight:300;line-height:1.2;color:var(--cream);margin-bottom:24px}
+.about-text h2 strong{font-weight:600;color:var(--gold);font-style:italic}
+.about-text p{font-size:13px;line-height:1.9;color:var(--cream-dim);margin-bottom:18px;font-weight:300}
+.route-diagram{display:flex;align-items:center;gap:12px;margin:32px 0;padding:20px;background:rgba(6,12,9,.5);border:1px solid rgba(201,168,76,.15)}
+.route-city{text-align:center;flex:1}
+.route-city .city-name{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--cream);letter-spacing:2px}
+.route-city .city-label{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-top:4px}
+.route-arrow{flex:2;display:flex;align-items:center;justify-content:center;position:relative}
+.route-arrow::before{content:'';display:block;height:1px;width:100%;background:linear-gradient(90deg,var(--gold),var(--maroon-bright),var(--gold))}
+.route-plane{position:absolute;font-size:16px;animation:fly 3s ease-in-out infinite}
+@keyframes fly{0%,100%{left:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:calc(100% - 20px)}}
+.about-img-wrap{position:relative}
+.about-img-frame{width:100%;aspect-ratio:.85;overflow:hidden;border:1px solid rgba(201,168,76,.2);position:relative}
+.about-img-frame img{width:100%;height:100%;object-fit:cover;opacity:.75;transition:transform .6s ease,opacity .4s}
+.about-img-frame:hover img{transform:scale(1.03);opacity:.9}
+.about-img-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(36,77,54,.35),rgba(107,26,42,.2))}
+.corner{position:absolute;width:24px;height:24px;border-color:var(--gold);border-style:solid;border-width:0}
+.corner.tl{top:12px;left:12px;border-top-width:1px;border-left-width:1px}
+.corner.tr{top:12px;right:12px;border-top-width:1px;border-right-width:1px}
+.corner.bl{bottom:12px;left:12px;border-bottom-width:1px;border-left-width:1px}
+.corner.br{bottom:12px;right:12px;border-bottom-width:1px;border-right-width:1px}
+
+/* PROCESS */
+#process{padding:100px 60px;background:var(--black)}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(201,168,76,.1);max-width:1200px;margin:0 auto}
+.step-item{padding:48px 32px;border-right:1px solid rgba(201,168,76,.1);transition:background .3s;position:relative}
+.step-item:last-child{border-right:none}
+.step-item:hover{background:rgba(36,77,54,.12)}
+.step-num{font-family:'Bebas Neue',sans-serif;font-size:60px;color:rgba(201,168,76,.08);letter-spacing:2px;line-height:1;margin-bottom:18px}
+.step-icon{font-size:26px;margin-bottom:14px}
+.step-title{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--cream);margin-bottom:10px;font-weight:600}
+.step-desc{font-size:11px;line-height:1.8;color:var(--cream-dim);font-weight:300}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(6,12,9,.96);backdrop-filter:blur(16px);align-items:center;justify-content:center;padding:30px}
+.modal-overlay.open{display:flex;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--green-deep);border:1px solid rgba(201,168,76,.2);max-width:920px;width:100%;max-height:92vh;overflow-y:auto;position:relative;animation:modalIn .4s cubic-bezier(.25,.46,.45,.94)}
+@keyframes modalIn{from{opacity:0;transform:scale(.94) translateY(24px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{position:absolute;top:16px;right:16px;background:transparent;border:1px solid rgba(201,168,76,.3);color:var(--gold);width:34px;height:34px;font-size:16px;cursor:none;z-index:10;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--gold);color:var(--black)}
+.modal-img{width:100%;height:300px;object-fit:cover}
+.modal-content{padding:36px}
+.modal-make{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.modal-name{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:600;color:var(--cream);margin-bottom:22px;line-height:1}
+.modal-specs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-bottom:28px}
+.modal-spec{background:rgba(13,31,22,.8);padding:16px;text-align:center}
+.modal-spec .val{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold)}
+.modal-spec .key{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--cream-dim);margin-top:3px}
+.modal-desc{font-size:13px;line-height:1.85;color:var(--cream-dim);margin-bottom:28px;font-weight:300;font-family:'Cormorant Garamond',serif;font-size:16px}
+.modal-details-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 40px;margin-bottom:28px}
+.modal-detail-row{display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid rgba(240,234,216,.06);font-size:11px}
+.modal-detail-key{color:var(--cream-dim)}
+.modal-detail-val{color:var(--cream);font-weight:500}
+.modal-footer{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid rgba(201,168,76,.12);gap:20px;flex-wrap:wrap}
+.modal-price{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--gold);letter-spacing:2px}
+.modal-price small{font-family:'Montserrat',sans-serif;font-size:9px;color:var(--cream-dim);letter-spacing:1px;display:block;margin-top:-6px}
+.modal-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-whatsapp{padding:14px 36px;background:#25D366;color:#fff;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600;border:none;cursor:none;transition:all .3s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);display:flex;align-items:center;gap:8px;text-decoration:none}
+.btn-whatsapp:hover{background:#1db954;transform:translateY(-2px)}
+.btn-book{padding:14px 36px;background:var(--gold);color:var(--black);font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600;border:none;cursor:none;transition:all .3s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)}
+.btn-book:hover{background:var(--gold-light);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{background:var(--green-deep);border-top:1px solid rgba(201,168,76,.12);padding:60px 60px 36px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:48px}
+.footer-brand .brand-name{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:6px;color:var(--cream);margin-bottom:14px}
+.footer-brand .brand-name span{color:var(--gold)}
+.footer-brand p{font-size:11px;line-height:1.8;color:var(--cream-dim);font-weight:300;max-width:260px}
+.footer-col h4{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:10px}
+.footer-col ul li a{font-size:11px;color:var(--cream-dim);text-decoration:none;transition:color .2s;font-weight:300;cursor:none}
+.footer-col ul li a:hover{color:var(--cream)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid rgba(201,168,76,.07)}
+.footer-bottom p{font-size:10px;color:var(--cream-dim);letter-spacing:1px}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .9s ease,transform .9s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.12s}
+.reveal-delay-2{transition-delay:.24s}
+.reveal-delay-3{transition-delay:.36s}
+.reveal-delay-4{transition-delay:.48s}
+
+/* NOISE */
+body::after{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:128px}
+
+@media(max-width:900px){
+  nav{padding:18px 20px}
+  .nav-links,.nav-cta{display:none}
+  #fleet,#about,#process{padding:80px 20px}
+  .cars-grid{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .stats-bar{grid-template-columns:1fr 1fr}
+  .modal-specs-grid{grid-template-columns:repeat(2,1fr)}
+  .modal-details-grid{grid-template-columns:1fr}
+  .hero-title{font-size:clamp(64px,18vw,120px)}
+  .statement-word{font-size:clamp(36px,10vw,80px)}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">AURUM MOTORS</div>
+  <div class="loader-sub">Curating Excellence</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">AURUM <span>MOTORS</span></div>
+  <ul class="nav-links">
+    <li><a href="#fleet">Fleet</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('fleet').scrollIntoView({behavior:'smooth'})">View Fleet</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="three-canvas"></canvas>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Dubai · UAE · Luxury Imports</p>
+    <h1 class="hero-title">
+      AURUM
+      <em>Motors</em>
+      INDIA
+    </h1>
+    <p class="hero-sub">Curated ultra-luxury vehicles imported directly from Dubai — delivered to your door across India</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('fleet').scrollIntoView({behavior:'smooth'})">Explore Fleet</button>
+      <button class="btn-ghost" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Our Story</button>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATEMENT SCROLL SECTION -->
+<section id="statement">
+  <div class="statement-sticky">
+    <div class="statement-bg"></div>
+    <div class="statement-grid-lines"></div>
+    <div class="statement-content">
+      <span class="statement-word" id="sw1">NOT JUST</span>
+      <span class="statement-word gold" id="sw2">A CAR.</span>
+      <div class="statement-divider" id="sd"></div>
+      <span class="statement-word" id="sw3">A STATEMENT.</span>
+      <span class="statement-word italic" id="sw4">From Dubai's finest — to your driveway.</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item reveal"><div class="stat-num" data-target="150">0</div><div class="stat-label">Vehicles Imported</div></div>
+  <div class="stat-item reveal reveal-delay-1"><div class="stat-num" data-target="18">0</div><div class="stat-label">Luxury Brands</div></div>
+  <div class="stat-item reveal reveal-delay-2"><div class="stat-num" data-target="8">0</div><div class="stat-label">Years of Excellence</div></div>
+  <div class="stat-item reveal reveal-delay-3"><div class="stat-num" data-target="100">0</div><div class="stat-label">% Verified Origins</div></div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<!-- FLEET -->
+<section id="fleet">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">Available Now</p>
+    <h2 class="section-title">The <em>Fleet</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="filter-tabs reveal reveal-delay-1" id="filterTabs"></div>
+  <div class="cars-grid" id="carsGrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p class="section-eyebrow">Who We Are</p>
+      <h2>Bringing <strong>Dubai's Finest</strong><br>to India's Roads</h2>
+      <p>We are specialists in sourcing and importing pre-owned luxury and ultra-luxury automobiles directly from the UAE market. Every vehicle is hand-selected, thoroughly inspected, and brought to India with full documentation and compliance.</p>
+      <p>From Rolls-Royce to Lamborghini — if it exists on Dubai's streets, we can bring it to yours.</p>
+      <div class="route-diagram">
+        <div class="route-city"><div class="city-name">DUBAI</div><div class="city-label">UAE</div></div>
+        <div class="route-arrow"><span class="route-plane">✈</span></div>
+        <div class="route-city"><div class="city-name">INDIA</div><div class="city-label">Your City</div></div>
+      </div>
+      <button class="btn-primary" onclick="openWhatsApp('Hello! I would like to request a specific vehicle from Dubai.')">Request a Vehicle</button>
+    </div>
+    <div class="about-visual reveal reveal-delay-2">
+      <div class="about-img-wrap">
+        <div class="about-img-frame">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80" alt="Luxury Car" />
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">How It Works</p>
+    <h2 class="section-title">The <em>Process</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="steps-grid">
+    <div class="step-item reveal"><div class="step-num">01</div><div class="step-icon">🔍</div><div class="step-title">Choose Your Dream</div><div class="step-desc">Browse our curated fleet or tell us exactly what you want. We source from Dubai's elite showrooms and private collections.</div></div>
+    <div class="step-item reveal reveal-delay-1"><div class="step-num">02</div><div class="step-icon">✅</div><div class="step-title">Inspection & Verify</div><div class="step-desc">Every vehicle undergoes rigorous multi-point inspection, full history verification, and authenticity checks before acquisition.</div></div>
+    <div class="step-item reveal reveal-delay-2"><div class="step-num">03</div><div class="step-icon">✈️</div><div class="step-title">Import & Customs</div><div class="step-desc">We handle everything — shipping, customs clearance, RTO registration, and compliance documentation across India.</div></div>
+    <div class="step-item reveal reveal-delay-3"><div class="step-num">04</div><div class="step-icon">🏆</div><div class="step-title">Delivered to You</div><div class="step-desc">Your vehicle arrives detailed, certified, and ready to drive. White-glove delivery to all major Indian cities.</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="brand-name">AURUM <span>MOTORS</span></div>
+      <p>India's premier destination for Dubai-imported luxury automobiles. Authenticity, elegance, and excellence — delivered to your door.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Fleet</h4>
+      <ul>
+        <li><a href="#fleet">Sedans</a></li>
+        <li><a href="#fleet">SUVs</a></li>
+        <li><a href="#fleet">Supercars</a></li>
+        <li><a href="#fleet">Convertibles</a></li>
+        <li><a href="#fleet">New Arrivals</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#">Testimonials</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">Hyderabad Showroom</a></li>
+        <li><a href="https://wa.me/919000000000" target="_blank">WhatsApp Us</a></li>
+        <li><a href="mailto:aurum@motors.in">aurum@motors.in</a></li>
+        <li><a href="tel:+919000000000">+91 90000 00000</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Aurum Motors. All rights reserved.</p>
+    <p style="color:var(--gold)">Importing Excellence · Dubai to India</p>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <img class="modal-img" id="modalImg" src="" alt="" />
+    <div class="modal-content">
+      <div class="modal-make" id="modalMake"></div>
+      <div class="modal-name" id="modalName"></div>
+      <div class="modal-specs-grid" id="modalSpecs"></div>
+      <div class="modal-desc" id="modalDesc"></div>
+      <div class="modal-details-grid" id="modalDetails"></div>
+      <div class="modal-footer">
+        <div>
+          <div class="modal-price" id="modalPrice"></div>
+          <small style="font-size:9px;color:var(--cream-dim);letter-spacing:1px">Exclusive Import Price</small>
+        </div>
+        <div class="modal-btns">
+          <a id="modalWhatsApp" href="#" target="_blank" class="btn-whatsapp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            WhatsApp
+          </a>
+          <button class="btn-book" id="modalCallBtn">📞 Call Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- THREE.JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+/* ══════════════════════════
+   CAR DATA
+══════════════════════════ */
+const WHATSAPP_NUMBER = '919000000000'; // REPLACE with real number e.g. 919876543210
+
+const CARS = [
+  {
+    id:1, make:"Rolls-Royce", model:"Ghost Extended", year:2023,
+    badge:"HOT", category:"Sedan", origin:"Dubai, UAE",
+    manufacturedIn:"Goodwood, England",
+    image:"https://images.unsplash.com/photo-1631295868223-63265b40d9e4?w=900&q=80",
+    seats:5, km:"8,200", color:"Arctic White", fuelType:"Petrol V12",
+    transmission:"Automatic", engineCC:"6749cc", power:"563 BHP", drive:"AWD",
+    price:"₹7.8 Cr",
+    description:"The epitome of British luxury. This Ghost Extended features starlight headliner, bespoke cream leather, and a twin-turbocharged V12 that whispers rather than roars. Imported directly from Dubai's elite private fleet — every inch reflects a standard of living most only dream of."
+  },
+  {
+    id:2, make:"Lamborghini", model:"Urus S", year:2023,
+    badge:"NEW", category:"SUV", origin:"Dubai, UAE",
+    manufacturedIn:"Sant'Agata, Italy",
+    image:"https://images.unsplash.com/photo-1580274455191-1c62238fa333?w=900&q=80",
+    seats:5, km:"4,800", color:"Verde Mantis", fuelType:"Petrol V8 TT",
+    transmission:"Automatic", engineCC:"3996cc", power:"666 BHP", drive:"AWD",
+    price:"₹4.5 Cr",
+    description:"The super-SUV redefined. Urus S blends everyday usability with supercar performance — 0 to 100 in 3.5 seconds. This Verde Mantis example has every option ticked and turns heads in every city. A daily driver unlike any other."
+  },
+  {
+    id:3, make:"Mercedes-Benz", model:"S 680 Maybach", year:2022,
+    badge:"HOT", category:"Sedan", origin:"Dubai, UAE",
+    manufacturedIn:"Stuttgart, Germany",
+    image:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=900&q=80",
+    seats:4, km:"12,000", color:"Obsidian Black", fuelType:"Petrol V12",
+    transmission:"Automatic", engineCC:"5980cc", power:"621 BHP", drive:"RWD",
+    price:"₹3.9 Cr",
+    description:"Maybach. The name alone speaks volumes. This S 680 features the Chauffeur Package, Executive Rear Seats with massage, Warmth & Comfort package, and a Burmester 4D sound system that transforms every journey into a private concert."
+  },
+  {
+    id:4, make:"Ferrari", model:"Roma", year:2022,
+    badge:"", category:"Supercar", origin:"Dubai, UAE",
+    manufacturedIn:"Maranello, Italy",
+    image:"https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=900&q=80",
+    seats:2, km:"6,100", color:"Rosso Corsa", fuelType:"Petrol V8 TT",
+    transmission:"8-Spd DCT", engineCC:"3855cc", power:"612 BHP", drive:"RWD",
+    price:"₹3.6 Cr",
+    description:"La dolce vita distilled into steel and carbon. The Roma is Ferrari's most elegant Gran Turismo — swooping lines, a cockpit that wraps around you, and an eight-speed DCT that blends fury with finesse. Rosso Corsa on black leather. Perfect."
+  },
+  {
+    id:5, make:"Bentley", model:"Bentayga EWB", year:2023,
+    badge:"NEW", category:"SUV", origin:"Dubai, UAE",
+    manufacturedIn:"Crewe, England",
+    image:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80",
+    seats:5, km:"2,900", color:"Sequin Blue", fuelType:"Petrol W12",
+    transmission:"Automatic", engineCC:"5950cc", power:"635 BHP", drive:"AWD",
+    price:"₹5.2 Cr",
+    description:"The Bentayga EWB sets the definitive benchmark for luxury SUVs. Extended wheelbase grants rear passengers first-class legroom with airline reclining seats, massage function, and Naim for Bentley audio. Near showroom condition — barely touched."
+  },
+  {
+    id:6, make:"Porsche", model:"Cayenne Turbo GT", year:2023,
+    badge:"", category:"SUV", origin:"Dubai, UAE",
+    manufacturedIn:"Leipzig, Germany",
+    image:"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=900&q=80",
+    seats:5, km:"9,600", color:"Papaya Metallic", fuelType:"Petrol V8 TT",
+    transmission:"8-Spd Tiptronic", engineCC:"3996cc", power:"640 BHP", drive:"AWD",
+    price:"₹2.4 Cr",
+    description:"SUV meets supercar. The Cayenne Turbo GT laps the Nürburgring faster than most sports cars. Active roll stabilisation, carbon ceramic brakes, Sport Chrono package, and an addictive Papaya Metallic exterior that commands attention."
+  },
+  {
+    id:7, make:"Aston Martin", model:"DBX707", year:2023,
+    badge:"NEW", category:"SUV", origin:"Dubai, UAE",
+    manufacturedIn:"Gaydon, England",
+    image:"https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=900&q=80",
+    seats:5, km:"3,200", color:"Cosmos Orange", fuelType:"Petrol V8 TT",
+    transmission:"9-Spd Auto", engineCC:"3982cc", power:"707 BHP", drive:"AWD",
+    price:"₹3.8 Cr",
+    description:"707 horsepower. The most powerful luxury SUV that isn't a Lamborghini. The DBX707 redefines what an Aston Martin can be — brutal, beautiful, British. Cosmos Orange over black Obsidian leather. This is the one everyone talks about."
+  },
+  {
+    id:8, make:"McLaren", model:"720S Spider", year:2022,
+    badge:"HOT", category:"Supercar", origin:"Dubai, UAE",
+    manufacturedIn:"Woking, England",
+    image:"https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=900&q=80",
+    seats:2, km:"7,800", color:"Papaya Spark", fuelType:"Petrol V8 TT",
+    transmission:"7-Spd SSG", engineCC:"3994cc", power:"720 BHP", drive:"RWD",
+    price:"₹4.1 Cr",
+    description:"Drop the roof. Feel the sky. The 720S Spider combines McLaren's most advanced aerodynamics with the visceral thrill of open-top motoring. 0 to 100 in 2.9 seconds. The carbon fibre monocoque construction is a work of engineering art."
+  },
+];
+
+function openWhatsApp(message) {
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank');
+}
+
+/* ══════════════════════════
+   THREE.JS HERO — MINIMAL HORIZON
+══════════════════════════ */
+(function initThree() {
+  const canvas = document.getElementById('three-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setClearColor(0x060c09, 1);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.8;
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x060c09, 0.038);
+
+  const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 300);
+  camera.position.set(0, 1.2, 12);
+  camera.lookAt(0, 0, 0);
+
+  /* ── FLOOR ── */
+  const floorGeo = new THREE.PlaneGeometry(120, 120, 80, 80);
+  // Subtle vertex undulation
+  const pos = floorGeo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i);
+    pos.setY(i, (Math.sin(x * 0.18) * Math.cos(z * 0.14)) * 0.06);
+  }
+  floorGeo.computeVertexNormals();
+
+  const floorMat = new THREE.MeshStandardMaterial({
+    color: 0x060c09,
+    metalness: 0.96,
+    roughness: 0.12,
+    envMapIntensity: 1
+  });
+  const floor = new THREE.Mesh(floorGeo, floorMat);
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -1.8;
+  scene.add(floor);
+
+  /* ── HORIZON GLOW — the centrepiece ── */
+  // A single thin plane right at the horizon emitting gold light
+  const horizonGeo = new THREE.PlaneGeometry(60, 0.004);
+  const horizonMat = new THREE.MeshBasicMaterial({
+    color: 0xc9a84c,
+    transparent: true,
+    opacity: 0.55
+  });
+  const horizonLine = new THREE.Mesh(horizonGeo, horizonMat);
+  horizonLine.position.set(0, -1.8, -30);
+  scene.add(horizonLine);
+
+  // Soft glow plane behind the horizon line
+  const glowGeo = new THREE.PlaneGeometry(80, 4);
+  const glowMat = new THREE.MeshBasicMaterial({
+    color: 0x8a6020,
+    transparent: true,
+    opacity: 0.06,
+    depthWrite: false
+  });
+  const glowPlane = new THREE.Mesh(glowGeo, glowMat);
+  glowPlane.position.set(0, -1.5, -31);
+  scene.add(glowPlane);
+
+  /* ── HEADLIGHT BEAMS ── two narrow cones cutting through fog ── */
+  function makeBeam(side) {
+    const points = [];
+    for (let i = 0; i <= 30; i++) {
+      const t = i / 30;
+      points.push(new THREE.Vector3(side * (0.35 + t * 1.8), -1.78 + t * 0.15, -1.5 - t * 28));
+    }
+    const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 30, 0.018, 6, false);
+    const mat = new THREE.MeshBasicMaterial({
+      color: 0xd4b870,
+      transparent: true,
+      opacity: 0.18,
+      depthWrite: false
+    });
+    return new THREE.Mesh(geo, mat);
+  }
+  const beam1 = makeBeam(-1);
+  const beam2 = makeBeam(1);
+  scene.add(beam1);
+  scene.add(beam2);
+
+  // Wider soft cone for ambient beam spread
+  function makeSoftCone(side) {
+    const geo = new THREE.ConeGeometry(0.01, 1, 4, 1, true);
+    // We'll use a custom plane fan instead
+    const pts = [];
+    pts.push(new THREE.Vector3(side * 0.3, -1.75, -1));
+    pts.push(new THREE.Vector3(side * 0.1, -1.72, -30));
+    pts.push(new THREE.Vector3(side * 3.5, -1.72, -30));
+    const fanGeo = new THREE.BufferGeometry().setFromPoints(pts);
+    fanGeo.setIndex([0,1,2]);
+    fanGeo.computeVertexNormals();
+    const fanMat = new THREE.MeshBasicMaterial({
+      color: 0xc9a84c, transparent: true, opacity: 0.025, side: THREE.DoubleSide, depthWrite: false
+    });
+    return new THREE.Mesh(fanGeo, fanMat);
+  }
+  scene.add(makeSoftCone(-1));
+  scene.add(makeSoftCone(1));
+
+  /* ── LIGHTS ── */
+  scene.add(new THREE.AmbientLight(0x0a1a10, 1.5));
+
+  // Two point lights at the horizon simulating headlights
+  const light1 = new THREE.PointLight(0xc9a84c, 1.2, 60);
+  light1.position.set(-1.2, -1.5, -8);
+  scene.add(light1);
+
+  const light2 = new THREE.PointLight(0xc9a84c, 1.2, 60);
+  light2.position.set(1.2, -1.5, -8);
+  scene.add(light2);
+
+  // Horizon back-light
+  const backLight = new THREE.PointLight(0x8a6020, 2.5, 80);
+  backLight.position.set(0, 0, -30);
+  scene.add(backLight);
+
+  /* ── DUST PARTICLES ── sparse, slow, vertical drift ── */
+  const dustCount = 320;
+  const dustPos = new Float32Array(dustCount * 3);
+  const dustVel = new Float32Array(dustCount);
+  for (let i = 0; i < dustCount; i++) {
+    dustPos[i*3]   = (Math.random() - 0.5) * 28;
+    dustPos[i*3+1] = (Math.random() - 0.5) * 6 - 1;
+    dustPos[i*3+2] = -Math.random() * 22 - 2;
+    dustVel[i]     = 0.003 + Math.random() * 0.006;
+  }
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+  const dustMesh = new THREE.Points(
+    dustGeo,
+    new THREE.PointsMaterial({ color: 0xc9a84c, size: 0.025, transparent: true, opacity: 0.35, depthWrite: false })
+  );
+  scene.add(dustMesh);
+
+  /* ── THIN LANE LINES on floor ── very subtle ── */
+  function makeLaneLine(x) {
+    const pts = [new THREE.Vector3(x, -1.79, 4), new THREE.Vector3(x, -1.79, -60)];
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const mat = new THREE.LineBasicMaterial({ color: 0xc9a84c, transparent: true, opacity: 0.07 });
+    return new THREE.Line(geo, mat);
+  }
+  scene.add(makeLaneLine(-0.6));
+  scene.add(makeLaneLine(0.6));
+  scene.add(makeLaneLine(-3));
+  scene.add(makeLaneLine(3));
+
+  /* ── MOUSE + SCROLL ── */
+  let mouseX = 0, mouseY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = (e.clientX / window.innerWidth - 0.5);
+    mouseY = (e.clientY / window.innerHeight - 0.5);
+  });
+  let scrollY = 0;
+  window.addEventListener('scroll', () => { scrollY = window.scrollY; });
+
+  /* ── RENDER LOOP ── */
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+
+    // Dust particles float upward and wrap
+    const dp = dustGeo.attributes.position.array;
+    for (let i = 0; i < dustCount; i++) {
+      dp[i*3+1] += dustVel[i];
+      if (dp[i*3+1] > 3) dp[i*3+1] = -4;
+    }
+    dustGeo.attributes.position.needsUpdate = true;
+
+    // Horizon line pulse — barely perceptible breath
+    horizonMat.opacity = 0.45 + Math.sin(t * 0.7) * 0.07;
+    horizonLine.scale.x = 1 + Math.sin(t * 0.4) * 0.015;
+
+    // Lights breathe very gently
+    const breathe = 1 + Math.sin(t * 0.5) * 0.12;
+    light1.intensity = 1.2 * breathe;
+    light2.intensity = 1.2 * breathe;
+    backLight.intensity = 2.5 * (1 + Math.sin(t * 0.3) * 0.08);
+
+    // Camera — very subtle mouse parallax, pulls back on scroll
+    camera.position.x += (mouseX * 0.6 - camera.position.x) * 0.025;
+    camera.position.y += (-mouseY * 0.25 + 1.2 - camera.position.y) * 0.025;
+    camera.position.z = 12 + scrollY * 0.004;
+    camera.lookAt(0, -0.5, -10);
+
+    // Fade out as user scrolls
+    canvas.style.opacity = Math.max(0, 1 - scrollY / 480);
+
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+})();
+
+/* ══════════════════════════
+   MARQUEE
+══════════════════════════ */
+const brands = ["ROLLS-ROYCE","LAMBORGHINI","FERRARI","BENTLEY","PORSCHE","MASERATI","ASTON MARTIN","McLAREN","BUGATTI","PAGANI","KOENIGSEGG","RIMAC"];
+const mq = document.getElementById('marquee');
+const items = [...brands, ...brands].map(b => `<span>${b}</span><span class="dot"> ◆ </span>`).join('');
+mq.innerHTML = items + items;
+
+/* ══════════════════════════
+   RENDER CARS
+══════════════════════════ */
+function renderCars(filter = 'All') {
+  const grid = document.getElementById('carsGrid');
+  const filtered = filter === 'All' ? CARS : CARS.filter(c => c.category === filter);
+  grid.innerHTML = filtered.map((car, i) => `
+    <div class="car-card" style="transition-delay:${i*0.08}s"
+         onmousemove="cardTilt(event,this)" onmouseleave="cardReset(this)"
+         onclick="openModal(${car.id})">
+      <div class="car-glare"></div>
+      <div class="car-img-wrap">
+        <img src="${car.image}" alt="${car.make} ${car.model}" loading="lazy" />
+        ${car.badge ? `<div class="car-badge ${car.badge.toLowerCase()}">${car.badge}</div>` : ''}
+        <div class="car-origin">${car.origin}</div>
+      </div>
+      <div class="car-body">
+        <div class="car-make">${car.make} &middot; ${car.year}</div>
+        <div class="car-name">${car.model}</div>
+        <div class="car-specs">
+          <div class="spec-item"><div class="spec-val">${car.seats}</div><div class="spec-key">Seats</div></div>
+          <div class="spec-item"><div class="spec-val">${car.km}</div><div class="spec-key">KM Run</div></div>
+          <div class="spec-item"><div class="spec-val">${car.power}</div><div class="spec-key">Power</div></div>
+        </div>
+        <div class="car-details">
+          <div class="detail-row"><span class="detail-key">Color</span><span class="detail-val">${car.color}</span></div>
+          <div class="detail-row"><span class="detail-key">Fuel</span><span class="detail-val">${car.fuelType}</span></div>
+          <div class="detail-row"><span class="detail-key">Drive</span><span class="detail-val">${car.drive}</span></div>
+          <div class="detail-row"><span class="detail-key">Gearbox</span><span class="detail-val">${car.transmission}</span></div>
+        </div>
+        <div class="car-footer">
+          <div class="car-price">${car.price}<small>Exclusive Import</small></div>
+          <button class="btn-enquire">View Details</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Observe new cards
+  setTimeout(() => {
+    document.querySelectorAll('.car-card').forEach(card => {
+      carObserver.observe(card);
+    });
+  }, 50);
+}
+
+/* FILTER TABS */
+const categories = ['All', ...new Set(CARS.map(c => c.category))];
+const tabsEl = document.getElementById('filterTabs');
+tabsEl.innerHTML = categories.map(cat =>
+  `<button class="filter-tab ${cat==='All'?'active':''}" onclick="setFilter('${cat}',this)">${cat}</button>`
+).join('');
+
+function setFilter(cat, btn) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderCars(cat);
+}
+
+/* CAR CARD OBSERVER */
+const carObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); carObserver.unobserve(e.target); } });
+}, { threshold: 0.08 });
+
+renderCars();
+
+/* ══════════════════════════
+   MODAL
+══════════════════════════ */
+function openModal(id) {
+  const car = CARS.find(c => c.id === id);
+  if (!car) return;
+
+  document.getElementById('modalImg').src = car.image;
+  document.getElementById('modalMake').textContent = `${car.make} · ${car.year}`;
+  document.getElementById('modalName').textContent = car.model;
+  document.getElementById('modalPrice').innerHTML = `${car.price}<small>Exclusive Import Price</small>`;
+  document.getElementById('modalDesc').textContent = car.description;
+
+  document.getElementById('modalSpecs').innerHTML = `
+    <div class="modal-spec"><div class="val">${car.seats}</div><div class="key">Seats</div></div>
+    <div class="modal-spec"><div class="val">${car.km}</div><div class="key">KM Run</div></div>
+    <div class="modal-spec"><div class="val">${car.power}</div><div class="key">Power</div></div>
+    <div class="modal-spec"><div class="val">${car.engineCC}</div><div class="key">Engine</div></div>
+  `;
+
+  document.getElementById('modalDetails').innerHTML = `
+    <div class="modal-detail-row"><span class="modal-detail-key">Manufactured In</span><span class="modal-detail-val">${car.manufacturedIn}</span></div>
+    <div class="modal-detail-row"><span class="modal-detail-key">Imported From</span><span class="modal-detail-val">${car.origin}</span></div>
+    <div class="modal-detail-row"><span class="modal-detail-key">Color</span><span class="modal-detail-val">${car.color}</span></div>
+    <div class="modal-detail-row"><span class="modal-detail-key">Fuel Type</span><span class="modal-detail-val">${car.fuelType}</span></div>
+    <div class="modal-detail-row"><span class="modal-detail-key">Transmission</span><span class="modal-detail-val">${car.transmission}</span></div>
+    <div class="modal-detail-row"><span class="modal-detail-key">Drive</span><span class="modal-detail-val">${car.drive}</span></div>
+    <div class="modal-detail-row"><span class="modal-detail-key">Category</span><span class="modal-detail-val">${car.category}</span></div>
+    <div class="modal-detail-row"><span class="modal-detail-key">Year</span><span class="modal-detail-val">${car.year}</span></div>
+  `;
+
+  const msg = `Hello! I'm interested in the ${car.year} ${car.make} ${car.model} (${car.price}). Please send me more details.`;
+  document.getElementById('modalWhatsApp').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('modalCallBtn').onclick = () => { window.location.href = `tel:+${WHATSAPP_NUMBER}`; };
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ══════════════════════════
+   3D CARD TILT
+══════════════════════════ */
+function cardTilt(e, card) {
+  const rect = card.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / rect.width - 0.5;
+  const y = (e.clientY - rect.top) / rect.height - 0.5;
+  card.style.transform = `translateY(-10px) rotateY(${x*12}deg) rotateX(${-y*7}deg)`;
+  const glare = card.querySelector('.car-glare');
+  const mx = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
+  const my = ((e.clientY - rect.top) / rect.height * 100).toFixed(1);
+  glare.style.setProperty('--mx', mx + '%');
+  glare.style.setProperty('--my', my + '%');
+}
+function cardReset(card) {
+  card.style.transform = '';
+}
+
+/* ══════════════════════════
+   CURSOR
+══════════════════════════ */
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+});
+(function animRing() {
+  rx += (mx - rx) * 0.11; ry += (my - ry) * 0.11;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('button,a').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '18px'; cursor.style.height = '18px';
+    ring.style.width = '50px'; ring.style.height = '50px';
+    ring.style.opacity = '0.3';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '10px'; cursor.style.height = '10px';
+    ring.style.width = '32px'; ring.style.height = '32px';
+    ring.style.opacity = '0.6';
+  });
+});
+
+/* ══════════════════════════
+   SCROLL — STATEMENT + REVEAL + STATS + NAV
+══════════════════════════ */
+const navbar = document.getElementById('navbar');
+const statSection = document.getElementById('statement');
+const words = ['sw1','sw2','sw3','sw4'];
+const divider = document.getElementById('sd');
+
+// Reveal observer
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// Counter observer
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !e.target.classList.contains('counted')) {
+      e.target.classList.add('counted');
+      const target = parseInt(e.target.dataset.target);
+      let current = 0;
+      const step = target / 60;
+      const interval = setInterval(() => {
+        current = Math.min(current + step, target);
+        e.target.textContent = Math.floor(current) + (target === 100 ? '' : '+');
+        if (current >= target) { e.target.textContent = target + (target === 100 ? '%' : '+'); clearInterval(interval); }
+      }, 20);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stat-num[data-target]').forEach(el => counterObserver.observe(el));
+
+// Statement scroll
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  navbar.classList.toggle('scrolled', scrollY > 60);
+
+  const sectionTop = statSection.offsetTop;
+  const sectionH = statSection.offsetHeight;
+  const progress = Math.max(0, Math.min(1, (scrollY - sectionTop + window.innerHeight) / (sectionH * 0.8)));
+
+  words.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const threshold = i / words.length;
+    if (progress > threshold) { el.classList.add('visible'); }
+    else { el.classList.remove('visible'); }
+  });
+
+  if (progress > 0.3) divider.classList.add('visible');
+  else divider.classList.remove('visible');
+});
+
+/* ══════════════════════════
+   LOADER
+══════════════════════════ */
+window.addEventListener('load', () => {
+  setTimeout(() => { document.getElementById('loader').classList.add('done'); }, 2200);
+});
+</script>
+</body>
+</html>
